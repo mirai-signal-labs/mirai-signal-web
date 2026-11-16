@@ -7,6 +7,7 @@ import AdminNav from "@/app/components/AdminNav";
 type Article = {
   id: string;
   title: string;
+  title_ja: string | null;
   url: string;
   source: string | null;
   published_at: string | null;
@@ -145,7 +146,7 @@ export default async function AdminPage({
 
   const { data: articles, error } = await supabase
     .from("articles")
-    .select("id, title, url, source, published_at, summary, summary_ja, score, domain")
+    .select("id, title, title_ja, url, source, published_at, summary, summary_ja, score, domain")
     .in("status", statuses)
     .gte("score", tab === "pending" ? 35 : 0)
     .order("published_at", { ascending: false })
@@ -387,9 +388,14 @@ export default async function AdminPage({
 
                 <h2 style={{ fontSize: "14px", fontWeight: 500, margin: "0 0 8px", lineHeight: 1.5 }}>
                   <a href={article.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ms-text-primary)", textDecoration: "none" }}>
-                    {article.title}
+                    {article.title_ja ?? article.title}
                   </a>
                 </h2>
+                {article.title_ja && (
+                  <p style={{ fontSize: "11px", color: "var(--ms-text-muted)", margin: "-4px 0 8px", lineHeight: 1.5 }}>
+                    {article.title}
+                  </p>
+                )}
 
                 <p style={{ fontSize: "12px", color: "var(--ms-text-secondary)", lineHeight: 1.7, margin: "0 0 14px" }}>
                   {article.summary_ja ?? article.summary ?? "-"}
@@ -426,6 +432,13 @@ export default async function AdminPage({
                       </button>
                     </form>
                   )}
+
+                  <a
+                    href={`/admin/edit/${article.id}`}
+                    style={{ marginLeft: "auto", fontSize: "11px", padding: "4px 14px", borderRadius: "4px", border: "0.5px solid var(--ms-border-input)", color: "var(--ms-text-button-muted)", background: "transparent", textDecoration: "none" }}
+                  >
+                    編集
+                  </a>
                 </div>
               </li>
             ))}
