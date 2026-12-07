@@ -82,9 +82,9 @@ async function insertWithRetry(
 
 async function main(): Promise<void> {
   const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+  const supabaseAnonKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !supabaseAnonKey) {
-    console.error('環境変数 SUPABASE_URL / SUPABASE_ANON_KEY が設定されていません');
+    console.error('環境変数 SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY が設定されていません');
     process.exit(1);
   }
 

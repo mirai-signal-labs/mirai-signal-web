@@ -52,7 +52,7 @@ async function generateWithRetry(model: any, content: string): Promise<string> {
 
 async function main(): Promise<void> {
   const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+  const supabaseAnonKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const geminiApiKey = process.env.GEMINI_API_KEY;
   if (!supabaseUrl || !supabaseAnonKey) { console.error('env error'); process.exit(1); }
   if (!geminiApiKey) { console.error('GEMINI_API_KEY error'); process.exit(1); }

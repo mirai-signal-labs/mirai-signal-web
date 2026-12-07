@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 
@@ -9,10 +9,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "無効なメールアドレスです" }, { status: 400 });
   }
 
-  const supabase = createClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_ANON_KEY!
-  );
+  const supabase = createServerSupabaseClient();
 
   const unsubscribeToken = randomUUID();
 

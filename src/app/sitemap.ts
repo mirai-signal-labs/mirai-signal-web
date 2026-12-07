@@ -2,7 +2,7 @@ export const revalidate = 3600;
 export const dynamic = "force-dynamic";
 
 import { MetadataRoute } from "next";
-import { createClient } from "@supabase/supabase-js";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 const BASE_URL = "https://mirai-signal-web-kzfb.vercel.app";
 
@@ -18,10 +18,7 @@ const DOMAINS = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = createClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_ANON_KEY!
-  );
+  const supabase = createServerSupabaseClient();
 
   const { data: articles } = await supabase
     .from("articles")

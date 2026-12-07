@@ -33,11 +33,11 @@ async function generateWithRetry(model: any, content: string): Promise<string> {
 
 async function main(): Promise<void> {
   const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+  const supabaseAnonKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const geminiApiKey = process.env.GEMINI_API_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
-    console.error("SUPABASE_URL と SUPABASE_ANON_KEY を環境変数に設定してください。");
+    console.error("SUPABASE_URL と SUPABASE_SERVICE_ROLE_KEY を環境変数に設定してください。");
     process.exit(1);
   }
 
