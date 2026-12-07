@@ -1,6 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
-import { isAdminAuthenticated } from "@/lib/supabase/auth";
+import { isAdminAuthenticated, requireAdmin } from "@/lib/supabase/auth";
 import AdminLogin from "@/app/components/AdminLogin";
 import AdminNav from "@/app/components/AdminNav";
 
@@ -25,6 +25,7 @@ function formatDate(dateString: string | null): string {
 // 承認済み → 却下
 async function rejectTerm(id: string) {
   "use server";
+  await requireAdmin();
   const supabase = createServerSupabaseClient();
   await supabase.from("glossary_terms").update({ status: "rejected" }).eq("id", id);
   revalidatePath("/admin/glossary");
@@ -33,6 +34,7 @@ async function rejectTerm(id: string) {
 // 却下済み → 承認済みに復元
 async function restoreTerm(id: string) {
   "use server";
+  await requireAdmin();
   const supabase = createServerSupabaseClient();
   await supabase.from("glossary_terms").update({ status: "approved", approved_at: new Date().toISOString() }).eq("id", id);
   revalidatePath("/admin/glossary");

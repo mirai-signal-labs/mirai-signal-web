@@ -5,7 +5,7 @@ const content = `import { createServerSupabaseClient } from "@/lib/supabase/serv
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "mirai2026signaladmin";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 type Article = {
   id: string;

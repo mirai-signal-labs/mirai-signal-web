@@ -1,6 +1,6 @@
 ﻿import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
-import { isAdminAuthenticated } from "@/lib/supabase/auth";
+import { isAdminAuthenticated, requireAdmin } from "@/lib/supabase/auth";
 import AdminLogin from "@/app/components/AdminLogin";
 import AdminNav from "@/app/components/AdminNav";
 
@@ -43,6 +43,7 @@ function toJSTDateString(isoString: string): string {
 // 承認待ち → 承認済み
 async function approveArticle(id: string) {
   "use server";
+  await requireAdmin();
   const supabase = createServerSupabaseClient();
   await supabase.from("articles").update({ status: "approved", approved_at: new Date().toISOString() }).eq("id", id);
   revalidatePath("/admin");
@@ -51,6 +52,7 @@ async function approveArticle(id: string) {
 // 承認待ち → 却下
 async function rejectArticle(id: string) {
   "use server";
+  await requireAdmin();
   const supabase = createServerSupabaseClient();
   await supabase.from("articles").update({ status: "rejected", approved_at: new Date().toISOString() }).eq("id", id);
   revalidatePath("/admin");
@@ -59,6 +61,7 @@ async function rejectArticle(id: string) {
 // 承認済み → 承認待ちに戻す
 async function unapproveArticle(id: string) {
   "use server";
+  await requireAdmin();
   const supabase = createServerSupabaseClient();
   await supabase.from("articles").update({ status: "translated", approved_at: null }).eq("id", id);
   revalidatePath("/admin");
@@ -67,6 +70,7 @@ async function unapproveArticle(id: string) {
 // 却下済み → 承認待ちに戻す
 async function restoreArticle(id: string) {
   "use server";
+  await requireAdmin();
   const supabase = createServerSupabaseClient();
   await supabase.from("articles").update({ status: "translated", approved_at: null }).eq("id", id);
   revalidatePath("/admin");

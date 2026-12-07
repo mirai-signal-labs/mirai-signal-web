@@ -2,12 +2,15 @@
 
 import { revalidatePath } from "next/cache";
 
+import { requireAdmin } from "@/lib/supabase/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 async function updateArticleStatus(
   id: string,
   status: "approved" | "rejected",
 ): Promise<void> {
+  await requireAdmin();
+
   if (!id) {
     throw new Error("記事IDが指定されていません。");
   }
